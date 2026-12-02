@@ -2,12 +2,13 @@ name: Build Preview Deployment
 
 on:
   pull_request:
-    types: [opened, synchronize]
+    branches: [ v5 ]
+  push:
+    branches: [ v5 ]
   workflow_dispatch:
 
 jobs:
   build-preview:
-    if: ${{ github.repository == 'jackyzha0/quartz' }}
     runs-on: ubuntu-latest
     name: Build Preview
     steps:
